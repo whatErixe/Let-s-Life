@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Let's Life - Minecraft Server</title>
+    <style>
+        /* --- Основные стили (База) --- */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Comic Sans MS', 'Chalkboard SE', 'Marker Felt', sans-serif; /* Шрифт, похожий на скриншот */
+            background: linear-gradient(180deg, #1A1025 0%, #2D1B40 100%); /* Темно-фиолетовый градиент */
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* --- Шапка (Логотип) --- */
+        header {
+            text-align: center;
+            padding: 40px 20px 20px 20px;
+        }
+
+        .logo {
+            font-size: 80px;
+            font-weight: bold;
+            color: #E0B0FF; /* Светло-сиреневый */
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            margin-bottom: 5px;
+        }
+
+        .sub-logo {
+            font-size: 24px;
+            color: #C0C0C0; /* Серебристый */
+            margin-top: 0;
+        }
+
+        /* --- Навигация (Табы) --- */
+        nav {
+            width: 100%;
+            background-color: #3A2650; /* Чуть светлее фона */
+            display: flex;
+            justify-content: center;
+            border-bottom: 2px solid #1A1025;
+        }
+
+        .nav-item {
+            padding: 15px 30px;
+            cursor: pointer;
+            font-size: 18px;
+            text-transform: uppercase;
+            color: #C0C0C0;
+            transition: background 0.3s, color 0.3s;
+            border-bottom: 4px solid transparent; /* Заготовка под подчеркивание */
+        }
+
+        .nav-item:hover {
+            background-color: #4A3266;
+            color: white;
+        }
+
+        /* Стиль для активной вкладки */
+        .nav-item.active {
+            color: white;
+            font-weight: bold;
+            border-bottom: 4px solid white; /* Белое подчеркивание, как на фото */
+        }
+
+        /* Помечаем "Сообщество" как неактивное */
+        .nav-item.disabled {
+            color: #666;
+            cursor: not-allowed;
+        }
+        .nav-item.disabled:hover {
+            background-color: transparent;
+        }
+
+        /* --- Контентная область --- */
+        main {
+            width: 90%;
+            max-width: 800px;
+            padding: 40px 20px;
+            text-align: left; /* Текст слева, как на фото */
+        }
+
+        /* Скрываем все секции по умолчанию */
+        .content-section {
+            display: none;
+        }
+
+        /* Показываем только активную секцию */
+        .content-section.active {
+            display: block;
+        }
+
+        /* --- Стилизация текста --- */
+        h1.content-title {
+            font-size: 48px;
+            color: #E0B0FF;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .info-block, .mods-block {
+            font-size: 20px;
+            line-height: 1.6;
+        }
+
+        .highlight {
+            color: #E0B0FF;
+            font-weight: bold;
+        }
+
+        .ip-address, .port-number, .version-number {
+            font-weight: bold;
+        }
+
+        .warning-note {
+            color: #FF6B6B; /* Красный цвет для предупреждения */
+            font-size: 16px;
+            margin-left: 10px;
+        }
+
+        /* --- Стили для списка модов --- */
+        .mods-list {
+            margin-top: 20px;
+        }
+
+        .mod-category-title {
+            font-weight: bold;
+            font-size: 22px;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+
+        .mods-block p {
+            margin: 5px 0;
+        }
+
+        .final-plea {
+            margin-top: 40px;
+            font-size: 24px;
+            font-weight: bold;
+            text-align: center;
+            color: white;
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Let's Life</div>
+        <p class="sub-logo">Minecraft сервер</p>
+    </header>
+
+    <nav>
+        <div class="nav-item disabled">Сообщество</div>
+        <div class="nav-item active" onclick="showSection('server')">СЕРВЕР</div>
+        <div class="nav-item" onclick="showSection('mods')">Запрещённые модификации</div>
+    </nav>
+
+    <main>
+
+        <section id="server-section" class="content-section active">
+            <h1 class="content-title">Let's Life это —</h1>
+            
+            <div class="info-block">
+                <p>сервер по <span class="highlight">Minecraft Bedrock Edition</span>, основанный на анархии.</p>
+                <p>IP: <span class="ip-address highlight">letslife.aternos.me</span></p>
+                <p>Порт: <span class="port-number highlight">25236</span></p>
+                <p>ВЕРСИЯ (обязательно): <span class="version-number highlight">1.26.10.4</span>
+                   <span class="warning-note">(Если версии не совпадают, то установите нужную версию для сервера.)</span>
+                </p>
+            </div>
+        </section>
+
+        <section id="mods-section" class="content-section">
+            <div class="mods-block">
+                <p class="mod-category-title">Запрещённые модификации/визуалы:</p>
+                
+                <div class="mods-list">
+                    <p>ReplayMod, IsometricRender, CmdCam,</p>
+                    <p>WorldDownloader, Flashback, Dont Heat</p>
+                    <p>Teammates, Don't hit teammates, CleanCut,</p>
+                    <p>AutoAttack, AutoAim И ДРУГИЕ.</p>
+                </div>
+
+                <p class="final-plea">Просим соблюдать правила нашего сервера.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        function showSection(sectionName) {
+            // 1. Скрываем все секции контента
+            const sections = document.querySelectorAll('.content-section');
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // 2. Убираем активный класс у всех кнопок меню
+            const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach(item => {
+                item.classList.remove('active');
+            });
+
+            // 3. Показываем нужную секцию
+            document.getElementById(sectionName + '-section').classList.add('active');
+
+            // 4. Делаем нажатую кнопку меню активной (добавляем подчеркивание)
+            // Определяем, на какую кнопку нажали, по индексу
+            if (sectionName === 'server') {
+                navItems[1].classList.add('active'); // Вторая кнопка (индекс 1)
+            } else if (sectionName === 'mods') {
+                navItems[2].classList.add('active'); // Третья кнопка (индекс 2)
+            }
+        }
+    </script>
+
+</body>
+</html>
